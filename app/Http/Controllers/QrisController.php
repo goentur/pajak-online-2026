@@ -20,7 +20,7 @@ class QrisController extends Controller
         $idbilling = base64_decode(strtr($id, '-_', '+/'), true);
 
         $validator = Validator::make(compact('idbilling'), [
-            'idbilling' => 'required|numeric|digits_between:12,22',
+            'idbilling' => 'required|numeric|digits_between:16,17',
         ]);
 
         if ($validator->fails()) {
@@ -56,7 +56,7 @@ class QrisController extends Controller
         $idbilling = base64_decode(strtr($id, '-_', '+/'), true);
 
         $validator = Validator::make(compact('idbilling'), [
-            'idbilling' => 'required|numeric|digits:20',
+            'idbilling' => 'required|numeric|min_digits:18|max_digits:20',
         ]);
 
         if ($validator->fails()) {
