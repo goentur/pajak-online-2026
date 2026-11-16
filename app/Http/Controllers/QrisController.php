@@ -70,10 +70,13 @@ class QrisController extends Controller
             // $idbilling sudah 20 digit (18 digit NOP + 2 digit tahun)
             $qrisResponse = $qrisService->make()->pbb($idbilling)->send();
 
-            // Pisahkan kembali NOP (18 digit) & Tahun (2 digit -> 20xx) untuk diisi ke form otomatis
+            // Ambil 18 digit awal sebagai NOP
             $rawNop = substr($idbilling, 0, 18);
-            $tahun = '20' . substr($idbilling, 18, 2);
 
+            // Jika 20 digit ambil 2 digit belakang, jika 18 digit gunakan tahun berjalan
+            $tahun = strlen($idbilling) === 20
+                ? '20' . substr($idbilling, 18, 2)
+                : date('Y');
             return Inertia::render('Qris/Index', [
                 'initialTab' => 'pbb',
                 'initialNop' => $rawNop,
