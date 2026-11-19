@@ -98,7 +98,7 @@ export default function Dashboard() {
 
               {/* SECTION 2 */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-8 sticky top-6">
+                <div className="lg:col-span-8 md:sticky md:top-6">
                   <TaxTargetPieChart taxList={taxList} />
                 </div>
 
