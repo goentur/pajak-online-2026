@@ -11,7 +11,15 @@ abstract class ClientDataService implements DataServiceInterface
         $target = $this->getTarget() ?? 0;
         $realisasi = $this->getRealisasi() ?? 0;
 
-        return ($target > 0 && $realisasi > 0) ? floor($realisasi / $target * 100) : 0;
+        return ($target > 0 && $realisasi > 0) ? floor(($realisasi / $target) * 100) : 0;
+    }
+
+    public function getPersenRealisasiDecimal()
+    {
+        $target = $this->getTarget() ?? 0;
+        $realisasi = $this->getRealisasi() ?? 0;
+
+        return ($target > 0 && $realisasi > 0) ? floor(($realisasi / $target) * 10000) / 100 : 0;
     }
 
     public function toArray()

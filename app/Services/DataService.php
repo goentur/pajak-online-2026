@@ -196,6 +196,7 @@ class DataService
         return [
             'name' => $config['name'],
             'persentase' => $config['realisasi'] || $config['persentase'] ? $repo->getPersenRealisasi() : 0,
+            'persentase_decimal' => $config['realisasi'] || $config['persentase'] ? $repo->getPersenRealisasiDecimal() : 0,
             'target' => $config['target'] || $config['realisasi'] ? (int) $repo->getTarget() : 0,
             'realisasi' => $config['realisasi'] ? (int) $repo->getRealisasi() : 0,
         ];

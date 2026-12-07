@@ -25,9 +25,8 @@ export const TaxStatCard: React.FC<Props> = ({ title, endpoint, color = '#2563EB
     return () => { isMounted = false; };
   }, [endpoint]);
 
-  const percentage = data && data.persentase > 0 
-    ? Math.min(data.persentase, 100)
-    : 0;
+  // Tidak lagi dibatasi Math.min(..., 100)
+  const percentage = data && data.persentase > 0 ? data.persentase : 0;
 
   return (
     <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[110px] relative overflow-hidden">
@@ -71,7 +70,7 @@ export const TaxStatCard: React.FC<Props> = ({ title, endpoint, color = '#2563EB
                 />
                 <path
                   stroke={color}
-                  strokeDasharray={`${percentage}, 100`}
+                  strokeDasharray={`${Math.min(percentage, 100)}, 100`}
                   strokeWidth="4"
                   strokeLinecap="round"
                   fill="none"

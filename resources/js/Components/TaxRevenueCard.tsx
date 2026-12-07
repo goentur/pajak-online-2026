@@ -5,7 +5,7 @@ import { TaxDetail } from '@/types/pajak';
 interface Props {
   title: string;
   endpoint: string;
-  color?: string; // Prop warna Hex dari sliceColors (Opsional)
+  color?: string;
 }
 
 export const TaxRevenueCard: React.FC<Props> = ({ title, endpoint, color = '#2563EB' }) => {
@@ -50,7 +50,8 @@ export const TaxRevenueCard: React.FC<Props> = ({ title, endpoint, color = '#256
     return `${prefix}${formatFullRupiah(absVal)}`;
   };
 
-  const percentage = data && data.target > 0 ? Math.min(data.persentase, 100) : 0;
+  // Tidak lagi dibatasi Math.min(..., 100)
+  const percentage = data && data.target > 0 ? data.persentase_decimal : 0;
   
   // 3. Hitung Selisih (Realisasi - Target)
   const selisih = data ? data.realisasi - data.target : 0;
@@ -100,7 +101,7 @@ export const TaxRevenueCard: React.FC<Props> = ({ title, endpoint, color = '#256
               <div
                 className="h-full rounded-full transition-all duration-1000 ease-out relative overflow-hidden"
                 style={{ 
-                  width: `${percentage}%`,
+                  width: `${Math.min(percentage, 100)}%`,
                   backgroundColor: color 
                 }}
               >

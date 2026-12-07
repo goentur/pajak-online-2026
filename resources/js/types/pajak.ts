@@ -12,4 +12,5 @@ export interface TaxDetail {
   target: number;
   realisasi: number;
   persentase: number;
+  persentase_decimal: number;
 }
